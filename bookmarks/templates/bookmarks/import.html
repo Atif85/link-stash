@@ -1,0 +1,56 @@
+{% extends "bookmarks/layout.html" %} 
+{% load static %}
+
+{% block title %}
+    Import from File
+{% endblock %}
+
+{% block body %}
+    <div class="container d-flex align-items-center justify-content-center min-vh-100">
+        <div class="p-4 rounded card shadow" style="width: 100%; max-width: 520px;">
+            <div class="mb-4">
+                <a 
+                    href="{% url 'index' %}"
+                    class="btn btn-link back-btn text-decoration-none text-muted btn-sm p-0"
+                >
+                    <i class="bi bi-arrow-left me-1"></i> Back to Stash
+                </a>
+            </div>
+
+            <h2 class="text-center fw-bold mb-2">Import Bookmarks</h2>
+            <p class="text-center text-muted mb-4">Upload a bookmark export file</p>
+
+            <form id="import-form" novalidate>
+                <label for="bookmark-file" id="dropzone" class="dropzone w-100 mb-3">
+                    <input 
+                        id="bookmark-file" 
+                        name="bookmark-file" 
+                        type="file" 
+                        accept=".html,text/html,.txt,.json"
+                        class="visually-hidden"
+                    />
+                    <i class="bi bi-cloud-upload fs-1 mb-2" aria-hidden="true"></i>
+                    <span id="file-title" class="fw-semibold mb-1">Drop file here</span>
+                    <span id="file-hint" class="text-muted small mb-3">or choose file from device</span>
+                    <span class="btn btn-outline-light btn-sm">Browse files</span>
+                </label>
+
+                <div id="import-error" class="alert alert-danger py-2 mb-3 d-none" role="alert"></div>
+
+                <button
+                    id="import-submit-btn"
+                    type="submit"
+                    class="btn btn-primary w-100 fw-semibold mb-3"
+                    disabled
+                >
+                    <i class="bi bi-upload me-3"></i>
+                    Import bookmarks
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %} 
+
+{% block script %}
+    <script type="module" src="{% static 'bookmarks/js/import/import.js' %}"></script>
+{% endblock %}

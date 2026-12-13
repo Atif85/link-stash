@@ -5,6 +5,37 @@ body {
     overflow: hidden;
 }
 
+.back-btn:hover {
+    color: var(--bs-body-color) !important;
+}
+
+.dropzone {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px dashed var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-tertiary-bg);
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+    border-color: var(--bs-primary);
+    background: var(--bs-primary-bg-subtle);
+}
+
+.dropzone.is-dragging * {
+    pointer-events: none;
+}
+
+.dropzone.has-file {
+    border-color: var(--bs-success);
+}
 
 /* --- Main Content --- */
 .main-content {
@@ -195,4 +226,12 @@ body {
     border: 2px dashed var(--bs-border-color);
     color: inherit;
     transition: height 150ms ease;
+}
+
+.dropdown-caret.dropdown-toggle::after {
+    margin-left: 0;
+}
+
+.dropdown-caret {
+    min-width: 2rem;
 }

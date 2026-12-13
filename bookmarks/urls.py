@@ -4,6 +4,7 @@ from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),
+    path("import/", views.file_import, name="import"),
 
     # Api
     path("api/stash/", views.get_stash_data, name="stash_data"),

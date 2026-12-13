@@ -15,6 +15,11 @@ def index(request):
     return render(request, "bookmarks/index.html")
 
 
+@login_required
+def file_import(request):
+    return render(request, "bookmarks/import.html")
+
+
 # Bookmark Api
 @login_required
 def create_bookmark(request):

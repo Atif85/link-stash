@@ -123,9 +123,27 @@
                     </div>
                 </div>
 
-                <button id="add-bookmark-btn" class="btn btn-primary btn-sm d-flex align-items-center text-nowrap">
-                    <i class="bi bi-plus-lg me-1"></i>Add Bookmark
-                </button>
+                <div class="btn-group" role="group">
+                    <button id="add-bookmark-btn" class="btn btn-sm btn-primary d-flex align-items-center text-nowrap">
+                        <i class="bi bi-plus-lg me-1"></i>Add Bookmark
+                    </button>
+
+                    <div class="btn-group" role="group">
+                        <button 
+                            type="button" data-bs-toggle="dropdown"
+                            class="btn btn-sm btn-primary dropdown-toggle border-start 
+                                   d-flex align-items-center justify-content-center dropdown-caret">
+                        </button>
+                        <ul class="dropdown-menu py-0">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center py-1" href="{% url 'import' %}">
+                                    <i class="bi bi-file-earmark-arrow-up fs-5 me-2"></i>
+                                    Import from File...
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
             <div id="main-content-container" class="main-content-container">
