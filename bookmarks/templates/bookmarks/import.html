@@ -26,7 +26,7 @@
                         id="bookmark-file" 
                         name="bookmark-file" 
                         type="file" 
-                        accept=".html,text/html,.txt,.json"
+                        accept=".html,text/html,.json"
                         class="visually-hidden"
                     />
                     <i class="bi bi-cloud-upload fs-1 mb-2" aria-hidden="true"></i>
@@ -48,6 +48,10 @@
                 </button>
             </form>
         </div>
+    </div>
+
+    <div id="csrf-container" style="display: none;">
+        {% csrf_token %}
     </div>
 {% endblock %} 
 

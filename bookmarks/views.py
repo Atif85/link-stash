@@ -17,7 +17,15 @@ def index(request):
 
 @login_required
 def file_import(request):
-    return render(request, "bookmarks/import.html")
+    if request.method != "POST":
+        return render(request, "bookmarks/import.html")
+
+    return JsonResponse(
+        {
+            "success": True,
+        },
+        status=201,
+    )
 
 
 # Bookmark Api
