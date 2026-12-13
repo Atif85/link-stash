@@ -14,8 +14,12 @@ export function request(endpoint, method = "GET", body = null) {
     };
 
     if (body) {
-        options.headers["Content-Type"] = "application/json";
-        options.body = JSON.stringify(body);
+        if (body instanceof FormData) {
+            options.body = body;
+        } else {
+            options.headers["Content-Type"] = "application/json";
+            options.body = JSON.stringify(body);
+        }
     }
 
     return fetch(endpoint, options).then((response) => response.json());
