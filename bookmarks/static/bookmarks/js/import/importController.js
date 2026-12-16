@@ -1,10 +1,13 @@
-import { request } from "../api.js";
+import { renderUploadView } from "./importRenderer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     initImport();
 });
 
 function initImport() {
+    // Render Default View
+    renderUploadView();
+
     const importForm = document.getElementById("import-form");
     const fileInput = document.getElementById("bookmark-file");
     const dropzone = document.getElementById("dropzone");
@@ -94,10 +97,11 @@ function initImport() {
         }
 
         submitButton.disabled = false;
+        dropzone.classList.add("has-file");
 
         fileTitle.textContent = fileToSet.name;
         fileHint.textContent = `Size: ${(fileToSet.size / 1024).toFixed(0)} KB`;
-
+        
         selectedFile = fileToSet;
     }
 
@@ -107,16 +111,5 @@ function initImport() {
 
         console.log(`Submitting file: "${selectedFile.name}".`);
         submitButton.disabled = true;
-
-        const formData = new FormData();
-        formData.append("bookmark-file", selectedFile);
-
-        request("/import/", "POST", formData).then((data) => {
-            if (data.success) {
-                console.log(`Succesfully submitted file: "${selectedFile.name}".`)
-            } else {
-
-            }
-        });
     }
 }
