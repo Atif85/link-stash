@@ -1,4 +1,9 @@
-import { renderUploadView } from "./importRenderer.js";
+import {
+    renderUploadView,
+    renderLoadingView,
+    displayError,
+} from "./importRenderer.js";
+import { parseBookmarks } from "./bookmarksParser.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     initImport();
@@ -14,7 +19,6 @@ function initImport() {
     const fileTitle = document.getElementById("file-title");
     const fileHint = document.getElementById("file-hint");
     const submitButton = document.getElementById("import-submit-btn");
-    const errorMessage = document.getElementById("import-error");
 
     const maxFileSize = 10 * 1024 * 1024; // 10 MB
 
@@ -59,8 +63,7 @@ function initImport() {
     }
 
     function setFile(fileToSet) {
-        errorMessage.classList.add("d-none");
-        errorMessage.textContent = "";
+        displayError("");
 
         if (!fileToSet) {
             fileTitle.textContent = "Drop file here";
@@ -77,9 +80,7 @@ function initImport() {
 
         // Validate file extention
         if (!(fileName.endsWith(".html") || fileName.endsWith(".json"))) {
-            errorMessage.classList.remove("d-none");
-            errorMessage.textContent =
-                "Please choose a valid file export (html/json).";
+            displayError("Please choose a valid file export (html/json).");
 
             fileInput.value = "";
             setFile(null);
@@ -88,8 +89,7 @@ function initImport() {
 
         // Validate file size
         if (fileToSet.size > maxFileSize) {
-            errorMessage.classList.remove("d-none");
-            errorMessage.textContent = "Maximum allowed file size is 10MB.";
+            displayError("Maximum allowed file size is 10MB.");
 
             fileInput.value = "";
             setFile(null);
@@ -101,13 +101,19 @@ function initImport() {
 
         fileTitle.textContent = fileToSet.name;
         fileHint.textContent = `Size: ${(fileToSet.size / 1024).toFixed(0)} KB`;
-        
+
         selectedFile = fileToSet;
     }
 
     function onSubmit(event) {
         event.preventDefault();
         if (!selectedFile) return;
+
+        // Render loading spinner
+        renderLoadingView();
+
+        const foundBookmarks = parseBookmarks(selectedFile);
+        console.log(foundBookmarks);
 
         console.log(`Submitting file: "${selectedFile.name}".`);
         submitButton.disabled = true;

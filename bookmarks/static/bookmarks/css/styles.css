@@ -35,13 +35,14 @@ body {
     z-index: 10;
 }
 
-.resizer:hover, .resizer:active {
+.resizer:hover,
+.resizer:active {
     background-color: var(--bs-primary);
     width: 5px;
 }
 
 /* Media query using bootstrap's md breakpoint */
-@media (max-width: 768px) { 
+@media (max-width: 768px) {
     .sidebar {
         min-width: 0;
         max-width: 100%;
@@ -55,7 +56,6 @@ body {
         max-width: 100%;
     }
 }
-
 
 /* --- Sidebar Tree --- */
 .tree-list {
@@ -90,12 +90,14 @@ body {
     align-items: center;
 
     padding: 4px 8px;
-    
+
     cursor: pointer;
     user-select: none;
     touch-action: none;
     color: inherit;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
     gap: 6px;
 }
 
@@ -117,7 +119,9 @@ body {
     user-select: none;
     touch-action: none;
     color: inherit;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
     gap: 6px;
 }
 
@@ -130,7 +134,7 @@ body {
 .tree-folder-input input {
     margin: 0px;
     border-radius: 0%;
-    line-height: normal
+    line-height: normal;
 }
 
 .tree-folder-input:hover {
@@ -138,7 +142,8 @@ body {
 }
 
 /* Styling for the icons */
-.tree-folder-icon, .tree-bookmark-icon {
+.tree-folder-icon,
+.tree-bookmark-icon {
     font-size: 1.25rem;
 }
 
@@ -149,7 +154,7 @@ body {
     transition: transform 0.15s ease;
 }
 
-.tree-folder.folder-expanded  .tree-caret-icon {
+.tree-folder.folder-expanded .tree-caret-icon {
     transform: rotate(90deg);
 }
 
@@ -169,7 +174,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 #add-folder-btn:hover {
@@ -177,7 +184,8 @@ body {
     color: var(--bs-body-color) !important;
 }
 
-/* --- File dropzone --- */
+/* --- Import Page --- */
+/* File dropzone */
 .dropzone {
     min-height: 210px;
     display: flex;
@@ -189,7 +197,9 @@ body {
     border-radius: var(--bs-border-radius);
     background: var(--bs-tertiary-bg);
     text-align: center;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
 }
 
 .dropzone:hover,
@@ -204,6 +214,29 @@ body {
 
 .dropzone.has-file {
     border-color: var(--bs-success);
+}
+
+/* Error Animation */
+#import-error,
+#preview-error {
+    animation: slideDownFade 0.25s ease-out;
+}
+
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#import-container-card {
+    max-width: 520px;
+    width: 100%;
+    min-height: 475px;
 }
 
 /* --- Dragging --- */

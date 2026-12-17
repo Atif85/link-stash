@@ -38,3 +38,35 @@ export function renderUploadView() {
         </form>
     `;
 }
+
+export function renderLoadingView(
+    title = "Processing...",
+    subtitle = "Please wait a moment",
+) {
+    const container = getViewContainer();
+    container.innerHTML = `
+        <div class="text-center py-5">
+            <div
+                class="spinner-border text-primary mb-5" 
+                role="status" style="border-width: 0.6rem; width: 6rem; height: 6rem;">
+            </div>
+            <h4 class="fw-bold mb-1">${title}</h4>
+            <p class="text-muted small mb-0">${subtitle}</p>
+        </div>
+    `;
+}
+
+
+// Helper for displaying errors
+export function displayError(message, elementId = "import-error") {
+    const errorElement = document.getElementById(elementId);
+    if (!errorElement) return;
+
+    if (message) {
+        errorElement.classList.remove("d-none");
+        errorElement.textContent = message;
+    } else {
+        errorElement.classList.add("d-none");
+        errorElement.textContent = "";
+    }
+}
