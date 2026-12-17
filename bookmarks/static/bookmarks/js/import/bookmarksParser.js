@@ -1,4 +1,4 @@
-export function parseBookmarks(file) {
+export async function parseBookmarks(file) {
     console.log(file);
     return [];
 }

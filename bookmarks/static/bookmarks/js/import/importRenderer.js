@@ -56,10 +56,74 @@ export function renderLoadingView(
     `;
 }
 
+export function renderPreviewView(
+    bookmarkCount = 0,
+    folderCount = 0,
+    fileName = "",
+) {
+    const container = getViewContainer();
+    container.innerHTML = `
+    <div class="text-center">
+        <i
+            class="bi bi-check-circle text-success"
+            style="font-size: 4rem"
+        ></i>
+
+        <h4 class="fw-bold mb-1">Ready to import</h4>
+        <p class="fw-semibold text-muted text-truncate mb-4">
+            Source: <strong>${fileName || "Uploaded file"}</strong>
+        </p>
+
+        <div class="row g-2 mb-3">
+            <div class="col-6">
+                <div class="border rounded px-3 py-4 bg-body-tertiary">
+                    <span class="d-block fs-2 fw-bold text-primary">
+                        ${bookmarkCount}
+                    </span>
+                    <span class="fw-semibold text-muted">
+                        Bookmarks
+                    </span>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="border rounded px-3 py-4 bg-body-tertiary">
+                    <span class="d-block fs-2 fw-bold text-primary">
+                        ${folderCount}
+                    </span>
+                    <span class="fw-semibold text-muted">
+                        Folders
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div
+            id="import-error"
+            class="alert alert-danger py-2 mb-3 d-none"
+            role="alert"
+        ></div>
+
+        <div class="d-flex gap-2">
+            <button
+                id="cancel-import-btn"
+                class="btn btn-outline-secondary w-50 fw-semibold"
+            >
+                Cancel
+            </button>
+            <button
+                id="confirm-import-btn"
+                class="btn btn-primary w-50 fw-semibold"
+            >
+                <i class="bi bi-download me-1"></i> Confirm & Save
+            </button>
+        </div>
+    </div>
+    `;
+}
 
 // Helper for displaying errors
-export function displayError(message, elementId = "import-error") {
-    const errorElement = document.getElementById(elementId);
+export function displayError(message) {
+    const errorElement = document.getElementById("import-error");
     if (!errorElement) return;
 
     if (message) {

@@ -2,6 +2,7 @@ import {
     renderUploadView,
     renderLoadingView,
     displayError,
+    renderPreviewView,
 } from "./importRenderer.js";
 import { parseBookmarks } from "./bookmarksParser.js";
 
@@ -105,15 +106,17 @@ function initImport() {
         selectedFile = fileToSet;
     }
 
-    function onSubmit(event) {
+    async function onSubmit(event) {
         event.preventDefault();
         if (!selectedFile) return;
 
         // Render loading spinner
         renderLoadingView();
 
-        const foundBookmarks = parseBookmarks(selectedFile);
+        const foundBookmarks = await parseBookmarks(selectedFile);
         console.log(foundBookmarks);
+
+        renderPreviewView(4, 5, selectedFile.name);
 
         console.log(`Submitting file: "${selectedFile.name}".`);
         submitButton.disabled = true;
