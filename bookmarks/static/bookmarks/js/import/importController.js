@@ -113,8 +113,8 @@ function initImport() {
         // Render loading spinner
         renderLoadingView();
 
-        const foundBookmarks = await parseBookmarks(selectedFile);
-        console.log(foundBookmarks);
+        const parsedTree = await parseBookmarks(selectedFile);
+        console.log(parsedTree);
 
         renderPreviewView(4, 5, selectedFile.name);
 
