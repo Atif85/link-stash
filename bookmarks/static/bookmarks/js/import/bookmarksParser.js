@@ -51,15 +51,17 @@ export async function parseBookmarks(file) {
                         }
                     }
 
+                    let childTree = null;
                     if (folderDL) {
-                        const childTree = parseDL(folderDL);
-                        folderCount++;
-                        tree.push({
-                            type: "f",
-                            name: h3.textContent.trim(),
-                            children: childTree,
-                        });
+                        childTree = parseDL(folderDL);
                     }
+
+                    folderCount++;
+                    tree.push({
+                        type: "f",
+                        name: h3.textContent.trim(),
+                        children: childTree,
+                    });
                 } else if (a) {
                     // Bookmark Case
                     //console.log(`Bookmark: ${a.innerText}`);
@@ -68,7 +70,6 @@ export async function parseBookmarks(file) {
                         type: "b",
                         title: a.textContent.trim() || a.href,
                         url: a.href,
-                        favicon_url: a.getAttribute("ICON_URI") || null,
                     });
                 }
             }

@@ -12,8 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // File dropped out of zone
     window.addEventListener("dragover", (event) => {
         event.preventDefault();
-        if (!dropzone.contains(event.target))
+        const dropzone = document.getElementById("dropzone");
+        if (!dropzone || !dropzone.contains(event.target)) {
             event.dataTransfer.dropEffect = "none";
+        }
     });
 
     window.addEventListener("drop", (e) => e.preventDefault());
