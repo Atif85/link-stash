@@ -113,10 +113,12 @@ function initImport() {
         // Render loading spinner
         renderLoadingView();
 
-        const parsedTree = await parseBookmarks(selectedFile);
-        console.log(parsedTree);
+        const result = await parseBookmarks(selectedFile);
 
-        renderPreviewView(4, 5, selectedFile.name);
+        const parsedTree = result.tree;
+        const stats = result.stats
+
+        renderPreviewView(stats.bookmarkCount, stats.folderCount, selectedFile.name);
 
         console.log(`Submitting file: "${selectedFile.name}".`);
         submitButton.disabled = true;

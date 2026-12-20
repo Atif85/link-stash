@@ -12,33 +12,69 @@ export async function parseBookmarks(file) {
     let folderCount = 0;
     let bookmarkCount = 0;
 
-    const tree = parseDL(rootDL);
+    const parsedTree = parseDL(rootDL);
 
-    return tree;
-}
+    function parseDL(dlElement) {
+        const tree = [];
 
-function parseDL(dlElement) {
-    const folders = [];
-    const bookmarks = [];
+        const children = Array.from(dlElement.children);
 
-    const children = Array.from(dlElement.children);
+        for (let i = 0; i < children.length; i++) {
+            const childEl = children[i];
 
-    for (let i = 0; i < children.length; i++) {
-        const childEl = children[i];
+            // If child is DT
+            if (childEl.tagName === "DT") {
+                const h3 = childEl.querySelector("h3");
+                const a = childEl.querySelector("a");
 
-        // If child is DT
-        if (childEl.tagName === "DT") {
-            const h3 = childEl.querySelector("h3");
-            const a = childEl.querySelector("a");
+                if (h3) {
+                    // Folder Case
+                    //console.log(`Folder: ${h3.innerText}`);
 
-            if (h3) {
-                // Folder Case
-                console.log(`Folder: ${h3.innerText}`);
-            } else if (a) {
-                // Bookmark Case
-                console.log(`Bookmark: ${a.innerText}`);
+                    const folderDL = childEl.querySelector("DL");
+
+                    // Check next siblings until we find the matching <DL>
+                    if (!folderDL) {
+                        let next = childEl.nextElementSibling;
+                        while (next) {
+                            if (next.tagName === "DL") {
+                                folderDL = next;
+                                break;
+                            }
+                            next = next.nextElementSibling;
+                        }
+                    }
+
+                    if (folderDL) {
+                        const childTree = parseDL(folderDL);
+                        folderCount++;
+                        tree.push({
+                            type: "f",
+                            name: h3.innerText.trim(),
+                            children: childTree,
+                        });
+                    }
+                } else if (a) {
+                    // Bookmark Case
+                    //console.log(`Bookmark: ${a.innerText}`);
+                    bookmarkCount++;
+                    tree.push({
+                        type: "b",
+                        title: a.innerText.trim() || a.href,
+                        url: a.href,
+                        favicon_url: a.getAttribute("ICON_URI") || null,
+                    });
+                }
             }
         }
+        return tree;
     }
-    return {};
+
+    return {
+        tree: parsedTree,
+        stats: {
+            folderCount: folderCount,
+            bookmarkCount: bookmarkCount,
+        },
+    };
 }
