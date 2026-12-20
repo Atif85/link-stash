@@ -8,9 +8,18 @@ import { parseBookmarks } from "./bookmarksParser.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     initImport();
+
+    // File dropped out of zone
+    window.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        if (!dropzone.contains(event.target))
+            event.dataTransfer.dropEffect = "none";
+    });
+
+    window.addEventListener("drop", (e) => e.preventDefault());
 });
 
-function initImport() {
+function initImport(previousFile = null) {
     // Render Default View
     renderUploadView();
 
@@ -19,7 +28,7 @@ function initImport() {
     const dropzone = document.getElementById("dropzone");
     const fileTitle = document.getElementById("file-title");
     const fileHint = document.getElementById("file-hint");
-    const submitButton = document.getElementById("import-submit-btn");
+    const submitButton = document.getElementById("submit-import-btn");
 
     const maxFileSize = 10 * 1024 * 1024; // 10 MB
 
@@ -44,14 +53,9 @@ function initImport() {
         setFile(event.dataTransfer.files[0]);
     });
 
-    // File dropped out of zone
-    window.addEventListener("dragover", (event) => {
-        event.preventDefault();
-        if (!dropzone.contains(event.target))
-            event.dataTransfer.dropEffect = "none";
-    });
-
-    window.addEventListener("drop", (e) => e.preventDefault());
+    if (previousFile) {
+        setFile(previousFile);
+    }
 
     function dragStart(event) {
         event.preventDefault();
@@ -109,18 +113,40 @@ function initImport() {
     async function onSubmit(event) {
         event.preventDefault();
         if (!selectedFile) return;
+        submitButton.disabled = true;
 
         // Render loading spinner
         renderLoadingView();
 
+        // Parse bookmark file
         const result = await parseBookmarks(selectedFile);
 
-        const parsedTree = result.tree;
-        const stats = result.stats
-
-        renderPreviewView(stats.bookmarkCount, stats.folderCount, selectedFile.name);
-
-        console.log(`Submitting file: "${selectedFile.name}".`);
-        submitButton.disabled = true;
+        // Render Preview and hook events
+        initPreview(result, selectedFile);
     }
+}
+
+function initPreview(result, selectedFile) {
+    const parsedTree = result.tree;
+    const stats = result.stats;
+
+    console.log(result);
+
+    renderPreviewView(
+        stats.bookmarkCount,
+        stats.folderCount,
+        selectedFile.name,
+    );
+
+    const cancelButton = document.getElementById("cancel-import-btn");
+    const confirmButton = document.getElementById("confirm-import-btn");
+
+    cancelButton.addEventListener("click", () => {
+        // Re init and pass the previous file
+        initImport(selectedFile);
+    });
+
+    confirmButton.addEventListener("click", () => {
+        // Make Http req
+    });
 }

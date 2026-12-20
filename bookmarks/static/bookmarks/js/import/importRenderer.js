@@ -27,7 +27,7 @@ export function renderUploadView() {
             <div id="import-error" class="alert alert-danger py-2 mb-3 d-none" role="alert"></div>
 
             <button
-                id="import-submit-btn"
+                id="submit-import-btn"
                 type="submit"
                 class="btn btn-primary w-100 fw-semibold mb-3"
                 disabled

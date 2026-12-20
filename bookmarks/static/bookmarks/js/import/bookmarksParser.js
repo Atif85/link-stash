@@ -6,7 +6,13 @@ export async function parseBookmarks(file) {
     // Get the root DL
     const rootDL = doc.querySelector("dl");
     if (!rootDL) {
-        return {};
+        return {
+            tree: [],
+            stats: {
+                folderCount: 0,
+                bookmarkCount: 0,
+            },
+        };
     }
 
     let folderCount = 0;
@@ -24,19 +30,19 @@ export async function parseBookmarks(file) {
 
             // If child is DT
             if (childEl.tagName === "DT") {
-                const h3 = childEl.querySelector("h3");
-                const a = childEl.querySelector("a");
+                const h3 = childEl.querySelector(":scope > h3");
+                const a = childEl.querySelector(":scope > a");
 
                 if (h3) {
                     // Folder Case
                     //console.log(`Folder: ${h3.innerText}`);
 
-                    const folderDL = childEl.querySelector("DL");
+                    let folderDL = childEl.querySelector("DL");
 
                     // Check next siblings until we find the matching <DL>
                     if (!folderDL) {
                         let next = childEl.nextElementSibling;
-                        while (next) {
+                        while (next && next.tagName !== "DT") {
                             if (next.tagName === "DL") {
                                 folderDL = next;
                                 break;
@@ -50,7 +56,7 @@ export async function parseBookmarks(file) {
                         folderCount++;
                         tree.push({
                             type: "f",
-                            name: h3.innerText.trim(),
+                            name: h3.textContent.trim(),
                             children: childTree,
                         });
                     }
@@ -60,7 +66,7 @@ export async function parseBookmarks(file) {
                     bookmarkCount++;
                     tree.push({
                         type: "b",
-                        title: a.innerText.trim() || a.href,
+                        title: a.textContent.trim() || a.href,
                         url: a.href,
                         favicon_url: a.getAttribute("ICON_URI") || null,
                     });
