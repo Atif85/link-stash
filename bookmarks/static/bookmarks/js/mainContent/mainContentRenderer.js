@@ -1,6 +1,10 @@
 import { getActiveItem, getBookmarks, getFolders } from "../state.js";
-import { formatDate } from "../utils/uiHelpers.js";
-import { escapeHtml } from "../utils/uiHelpers.js"
+import {
+    escapeHtml,
+    createFaviconElement,
+    formatDate,
+    getFolderPath,
+} from "../utils/uiHelpers.js";
 
 export function updateMainContent(searchResults = null) {
     const container = document.getElementById("main-content-container");
@@ -94,7 +98,7 @@ export function updateMainContent(searchResults = null) {
             return f.id === activeBookmark.folder_id;
         });
 
-        const locationPath = getFolderPath(bookmarkFolder);
+        const locationPath = getFolderPath(bookmarkFolder, folders);
 
         const rootDiv = document.createElement("div");
         rootDiv.className = "mx-auto py-4";
@@ -217,17 +221,22 @@ export function updateMainContent(searchResults = null) {
                 "d-flex align-items-center flex-grow-1 text-decoration-none text-body py-3 px-3 list-group-item-action";
             anchor.style.minWidth = "0";
 
-            const icon = bookmark.favicon_url
-                ? `<img src="${bookmark.favicon_url}" width="24" height="24" alt="" loading="lazy">`
-                : `<i class="bi bi-link-45deg fs-4 tree-bookmark-icon"></i>`;
+            const iconEl = createFaviconElement(
+                bookmark.url,
+                24,
+                "bi bi-link-45deg fs-4 tree-bookmark-icon",
+            );
 
-            anchor.innerHTML = `
-                ${icon}
-                <div class="flex-grow-1 ms-3" style="min-width: 0;">
-                    <div class="fw-semibold">${escapeHtml(bookmark.title)}</div>
-                    <div class="text-muted small text-truncate">${escapeHtml(bookmark.url)}.</div>
-                </div>
+            const textWrapper = document.createElement("div");
+            textWrapper.className = "flex-grow-1 ms-3";
+            textWrapper.style.minWidth = "0";
+            textWrapper.innerHTML = `
+                <div class="fw-semibold">${escapeHtml(bookmark.title)}</div>
+                <div class="text-muted small text-truncate">${escapeHtml(bookmark.url)}</div>
             `;
+
+            anchor.append(iconEl);
+            anchor.append(textWrapper);
 
             bookmarkLi.append(anchor);
 
@@ -253,27 +262,4 @@ export function updateMainContent(searchResults = null) {
 
         return list;
     }
-}
-
-export function getFolderPath(folder) {
-    if (!folder) return "";
-    const folders = getFolders();
-
-    let locationPath = "";
-    let currentFolder = folder;
-
-    while (currentFolder.parent_id !== null) {
-        locationPath =
-            currentFolder.name +
-            (locationPath === "" ? "" : `/${locationPath}`);
-        currentFolder = folders.find((f) => {
-            return f.id === currentFolder.parent_id;
-        });
-    }
-
-    if (!locationPath) {
-        locationPath = "Root:";
-    }
-
-    return locationPath;
 }

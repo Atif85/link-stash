@@ -1,5 +1,5 @@
 import { getFolders, getBookmarks } from "../state.js";
-import { escapeHtml } from "../utils/uiHelpers.js"
+import { createFaviconElement, escapeHtml } from "../utils/uiHelpers.js";
 
 export function rebuildTree() {
     const folders = getFolders();
@@ -94,17 +94,24 @@ function renderFolderChildren(
 
 function createTreeBookmark(bookmark) {
     const listItem = document.createElement("li");
+    
+    const treeItem = document.createElement("div");
+    treeItem.className = "tree-item";
 
-    const icon = bookmark.favicon_url
-        ? `<img src="${bookmark.favicon_url}" width="16" height="16" alt="" loading="lazy">`
-        : `<i class="bi bi-link-45deg tree-bookmark-icon"></i>`;
+    const iconEl = createFaviconElement(
+        bookmark.url,
+        "16",
+        "bi bi-link-45deg tree-bookmark-icon",
+    );
 
-    listItem.innerHTML = `
-        <div class="tree-item">
-            ${icon}
-            <span>${escapeHtml(bookmark.title)}</span>
-        </div>
-    `;
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = bookmark.title;
+
+    // Appeand elements
+    treeItem.append(iconEl);
+    treeItem.append(titleSpan);
+
+    listItem.append(treeItem);
 
     return listItem;
 }

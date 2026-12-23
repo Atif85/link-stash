@@ -1,6 +1,6 @@
-import { getFolderPath } from "../mainContent/mainContentRenderer.js";
 import { initFormInteraction } from "./editorController.js";
-import { escapeHtml } from "../utils/uiHelpers.js"
+import { escapeHtml, getFolderPath } from "../utils/uiHelpers.js";
+import { getFolders } from "../state.js";
 
 export function renderBookmarkForm(bookmark = null, parentFolder) {
     const container = document.getElementById("main-content-container");
@@ -11,7 +11,7 @@ export function renderBookmarkForm(bookmark = null, parentFolder) {
     const isEdit = bookmark !== null;
 
     const formHeading = isEdit ? "Edit Bookmark" : "Create New Bookmark";
-    const bookmarkLocationPath = getFolderPath(parentFolder);
+    const bookmarkLocationPath = getFolderPath(parentFolder, getFolders());
 
     const rootDiv = document.createElement("div");
     rootDiv.className = "mx-auto py-4";
