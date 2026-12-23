@@ -1,4 +1,5 @@
 import { getFolders, getBookmarks } from "../state.js";
+import { escapeHtml } from "../utils/uiHelpers.js"
 
 export function rebuildTree() {
     const folders = getFolders();
@@ -120,7 +121,7 @@ function createTreeFolder(name, childCount) {
         <div class="tree-item">
             <i class="bi bi-caret-right-fill tree-caret-icon"></i>
             <i class="bi bi-folder-fill tree-folder-icon"></i>
-            <span class="flex-grow-1"> ${name} </span>
+            <span class="flex-grow-1"> ${escapeHtml(name)} </span>
             <span class="small text-muted pe-1"> ${childCount} </span>
         </div>
     `;
@@ -135,10 +136,4 @@ function createTreeList() {
     const list = document.createElement("ul");
     list.className = "tree-list";
     return list;
-}
-
-function escapeHtml(str) {
-    const div = document.createElement("div");
-    div.textContent = str;
-    return div.innerHTML;
 }

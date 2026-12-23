@@ -1,5 +1,6 @@
 import { getFolderPath } from "../mainContent/mainContentRenderer.js";
 import { initFormInteraction } from "./editorController.js";
+import { escapeHtml } from "../utils/uiHelpers.js"
 
 export function renderBookmarkForm(bookmark = null, parentFolder) {
     const container = document.getElementById("main-content-container");
@@ -30,7 +31,7 @@ export function renderBookmarkForm(bookmark = null, parentFolder) {
                 </div>
                 <div class="col-12 col-sm-9 col-md-10">
                     <input type="text" id="title" class="form-control" placeholder="Enter bookmark title..."
-                        value="${isEdit ? bookmark.title : ""}">
+                        value="${isEdit ? escapeHtml(bookmark.title) : ""}">
                     <div id="title-error" class="invalid-feedback">Please enter a valid title.</div>
                 </div>
             </div>
@@ -42,7 +43,7 @@ export function renderBookmarkForm(bookmark = null, parentFolder) {
                 </div>  
                 <div class="col-12 col-sm-9 col-md-10">
                     <input type="text" id="url" class="form-control" placeholder="https://example.com" required autofocus
-                           value="${isEdit ? bookmark.url : ""}">
+                           value="${isEdit ? escapeHtml(bookmark.url) : ""}">
                     <div id="url-error" class="invalid-feedback">Please enter a valid url.</div>
                 </div>
             </div>

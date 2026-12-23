@@ -62,7 +62,6 @@ def create_bookmark(request):
             title=cleaned["title"],
             url=cleaned["url"],
             folder=parent_folder,
-            favicon_url=cleaned["favicon_url"],
         )
 
         # Update child_order of parent folder
@@ -494,18 +493,14 @@ def _validate_bookmark_input(data, isEdit):
     if not title_input:
         title_input = url_input
 
-    # Parse url and extract favicon url
+    # Parse url
     if not url_input.startswith(("http://", "https://")):
         url_input = f"https://{url_input}"
-
-    parsed_url = urllib.parse.urlparse(url_input)
-    favicon_url = get_verified_favicon(parsed_url.netloc)
 
     cleaned_data = {
         "title": title_input,
         "url": url_input,
         "folder_id": folder_id,
-        "favicon_url": favicon_url,
     }
 
     if isEdit:
@@ -524,7 +519,6 @@ def _serialize_bookmark(bookmark):
         "url": bookmark.url,
         "folder_id": bookmark.folder_id,
         "created_at": bookmark.created_at,
-        "favicon_url": bookmark.favicon_url,
     }
 
 
@@ -563,28 +557,3 @@ def _serialize_folder(folder):
         "parent_id": folder.parent_id,
         "children_order": folder.children_order,
     }
-
-
-def get_verified_favicon(domain):
-    if not domain:
-        return None
-
-    candidate_url = f"https://icons.duckduckgo.com/ip3/{domain}.ico"
-
-    req = urllib.request.Request(
-        candidate_url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=2.0) as response:
-            if response.status == 200:
-                return candidate_url
-    except urllib.error.HTTPError:
-        # DuckDuckGo returned 404 or other HTTP error
-        return None
-    except (urllib.error.URLError, TimeoutError):
-        # Network unreachable or connection timed out
-        return None
-
-    return None

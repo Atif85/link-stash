@@ -1,4 +1,6 @@
 import { getActiveItem, getBookmarks, getFolders } from "../state.js";
+import { formatDate } from "../utils/uiHelpers.js";
+import { escapeHtml } from "../utils/uiHelpers.js"
 
 export function updateMainContent(searchResults = null) {
     const container = document.getElementById("main-content-container");
@@ -64,7 +66,7 @@ export function updateMainContent(searchResults = null) {
 
         headerDiv.innerHTML = `
             <i class="bi bi-folder-fill text-primary fs-3 me-2"></i>
-            <h2 class="fs-4 fw-bold m-0 flex-grow-1">${activeFolder.name}</h2>
+            <h2 class="fs-4 fw-bold m-0 flex-grow-1">${escapeHtml(activeFolder.name)}</h2>
             <div class="mx-1">
                 <button class="rename-folder-btn btn btn-outline-secondary" title="Edit">
                     <i class="bi bi-pencil"></i>
@@ -109,7 +111,7 @@ export function updateMainContent(searchResults = null) {
                 </button>
             </div>
 
-            <h1 class="fw-bold mb-4">${activeBookmark.title}</h1>
+            <h1 class="fw-bold mb-4">${escapeHtml(activeBookmark.title)}</h1>
             
             <hr class="my-4">
 
@@ -119,8 +121,8 @@ export function updateMainContent(searchResults = null) {
                         <span class="text-muted fw-bold text-uppercase">URL</span>
                     </div>
                     <div class="col-12 col-sm-9 col-md-10">
-                        <a href="${activeBookmark.url}" target="_blank" class="text-break text-decoration-none fs-5">
-                            ${activeBookmark.url} <i class="bi bi-box-arrow-up-right small ms-1"></i>
+                        <a href="${escapeHtml(activeBookmark.url)}" target="_blank" class="text-break text-decoration-none fs-5">
+                            ${escapeHtml(activeBookmark.url)} <i class="bi bi-box-arrow-up-right small ms-1"></i>
                         </a>
                     </div>
                 </div>
@@ -222,8 +224,8 @@ export function updateMainContent(searchResults = null) {
             anchor.innerHTML = `
                 ${icon}
                 <div class="flex-grow-1 ms-3" style="min-width: 0;">
-                    <div class="fw-semibold">${bookmark.title}</div>
-                    <div class="text-muted small text-truncate">${bookmark.url}.</div>
+                    <div class="fw-semibold">${escapeHtml(bookmark.title)}</div>
+                    <div class="text-muted small text-truncate">${escapeHtml(bookmark.url)}.</div>
                 </div>
             `;
 
@@ -274,13 +276,4 @@ export function getFolderPath(folder) {
     }
 
     return locationPath;
-}
-
-function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-    });
 }

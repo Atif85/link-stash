@@ -32,7 +32,5 @@ class Bookmark(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
-    favicon_url = models.URLField(null=True, blank=True)
-
     def __str__(self):
         return self.title

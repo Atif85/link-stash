@@ -1,3 +1,5 @@
+import { escapeHtml } from "../utils/uiHelpers.js";
+
 function getViewContainer() {
     return document.getElementById("import-view-container");
 }
@@ -71,7 +73,7 @@ export function renderPreviewView(
 
         <h4 class="fw-bold mb-1">Ready to import</h4>
         <p class="fw-semibold text-muted text-truncate mb-4">
-            Source: <strong>${fileName || "Uploaded file"}</strong>
+            Source: <strong>${escapeHtml(fileName) || "Uploaded file"}</strong>
         </p>
 
         <div class="row g-2 mb-3">
